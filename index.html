@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#e4dfd5" />
+    <meta name="description" content="ANIMODE — Wear Your Character. Anime-inspired luxury streetwear, presented as an interactive character-select experience." />
+    <title>ANIMODE — Wear Your Character</title>
+    <link rel="preload" as="image" href="/assets/characters/shadow.webp" type="image/webp" />
+    <script>
+      if (location.pathname === '/' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('intro-pending')
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

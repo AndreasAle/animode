@@ -1,0 +1,9 @@
+node_modules
+dist
+test-results
+playwright-report
+.claude
+.DS_Store
+# local source artwork used to build assets (see public/assets/ASSET_MANIFEST.md)
+src_assets
+*.log

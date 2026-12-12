@@ -1,0 +1,79 @@
+@import 'tailwindcss';
+@import '@fontsource/anton/400.css';
+@import '@fontsource-variable/archivo';
+
+@theme {
+  --font-display: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
+  --font-sans: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif;
+  --color-paper: #e4dfd5;
+  --color-paper-light: #f5f2ea;
+  --color-ink: #16140f;
+}
+
+:root {
+  --bg: #e4dfd5;
+  --ink: #16140f;
+  --ink-soft: color-mix(in srgb, var(--ink) 62%, transparent);
+  --line: color-mix(in srgb, var(--ink) 18%, transparent);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+html { background: var(--bg); color: var(--ink); }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+body.no-scroll { overflow: hidden; height: 100dvh; }
+button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; padding: 0; }
+img { -webkit-user-drag: none; user-select: none; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+}
+
+@layer components {
+
+.intro-pending [data-intro] { opacity: 0; }
+
+.font-display { font-family: var(--font-display); letter-spacing: 0.005em; line-height: 0.86; text-transform: uppercase; }
+.label { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; }
+
+.grain {
+  position: fixed; inset: 0; z-index: 90; pointer-events: none;
+  background-image: url('/assets/textures/grain.png'); background-size: 220px;
+  opacity: 0.07; mix-blend-mode: multiply;
+}
+
+.btn-line {
+  display: inline-flex; align-items: center; gap: 12px;
+  border: 1px solid var(--ink); padding: 14px 22px;
+  font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 700;
+  transition: background-color .35s var(--ease), color .35s var(--ease);
+}
+.btn-line:hover { background: var(--ink); color: var(--bg); }
+.btn-solid {
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+  background: var(--ink); color: var(--bg); border: 1px solid var(--ink);
+  padding: 14px 22px; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 700;
+  transition: opacity .3s var(--ease), transform .3s var(--ease);
+}
+.btn-solid:hover { opacity: .86; }
+.btn-solid:active { transform: scale(.98); }
+
+.mask { overflow: hidden; }
+.stage-char { position: absolute; left: 50%; bottom: 0; transform-origin: 50% 100%; will-change: transform, opacity; }
+.hide-scroll::-webkit-scrollbar { display: none; }
+.hide-scroll { scrollbar-width: none; }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; }
+}
