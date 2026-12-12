@@ -6,9 +6,9 @@
     <meta name="theme-color" content="#e4dfd5" />
     <meta name="description" content="ANIMODE — Wear Your Character. Anime-inspired luxury streetwear, presented as an interactive character-select experience." />
     <title>ANIMODE — Wear Your Character</title>
-    <link rel="preload" as="image" href="/assets/characters/shadow.webp" type="image/webp" />
+    <link rel="preload" as="image" href="%BASE_URL%assets/characters/shadow.webp" type="image/webp" />
     <script>
-      if (location.pathname === '/' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (location.pathname.replace(/\/$/, '') === '%BASE_URL%'.replace(/\/$/, '') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
         document.documentElement.classList.add('intro-pending')
       }
     </script>

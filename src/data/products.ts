@@ -1,8 +1,9 @@
 import type { Product } from '@/types'
+import { asset } from '@/lib/asset'
 
 const S = ['XS', 'S', 'M', 'L', 'XL']
 const FW = ['40', '41', '42', '43', '44', '45']
-const img = (id: string) => `/assets/products/${id}.webp`
+const img = (id: string) => asset(`assets/products/${id}.webp`)
 
 export const products: Product[] = [
   {

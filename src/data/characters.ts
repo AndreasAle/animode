@@ -1,7 +1,8 @@
 import type { Character } from '@/types'
+import { asset } from '@/lib/asset'
 
-const c = (id: string) => `/assets/characters/${id}.webp`
-const sm = (id: string) => `/assets/characters/${id}-sm.webp`
+const c = (id: string) => asset(`assets/characters/${id}.webp`)
+const sm = (id: string) => asset(`assets/characters/${id}-sm.webp`)
 
 /** Display order is the order of this array. */
 export const characters: Character[] = [

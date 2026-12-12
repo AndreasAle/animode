@@ -3,6 +3,8 @@
 An interactive, anime-inspired luxury-streetwear storefront, built as a portfolio piece. Six characters stand in one studio; you select one in a game-style character-select, then step into their outfit — the *same* character elements carry through every transition.
 
 > Demo store. No real payments, no backend, no paid services.
+>
+> Live: https://andreasale.github.io/animode/
 
 ## Design concept
 
